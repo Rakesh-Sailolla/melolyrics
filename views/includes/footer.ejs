@@ -1,0 +1,64 @@
+<style>
+    /* ✅ FOOTER */
+.footer {
+    border-top: 1px solid #eee;
+    margin-top: 40px;
+    background: #fff;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #777;
+}
+
+/* ✅ LEFT */
+.footer-left span {
+    margin-left: 6px;
+}
+
+/* ✅ LINKS */
+.footer-links {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #666;
+    transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #e11d48;
+}
+
+</style>
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- ✅ LEFT -->
+        <div class="footer-left">
+            © <%= new Date().getFullYear() %> AahaManchiPaata  
+            <span>All Rights Reserved</span>
+        </div>
+
+        <!-- ✅ RIGHT LINKS -->
+        <div class="footer-links">
+
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/contact">Contact</a>
+
+        </div>
+
+    </div>
+
+</footer>

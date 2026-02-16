@@ -1,0 +1,219 @@
+<style>
+
+/* ✅ SCOPED — NAVBAR SAFE */
+.add-song-page {
+    padding: 40px 20px;
+    background: #f1f5f9;
+    min-height: calc(100vh - 60px);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ✅ CARD */
+.add-song-page .song-form {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 40px rgba(15,23,42,0.06);
+}
+
+/* ✅ TITLE */
+.add-song-page h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+    color: #0f172a;
+}
+
+/* ✅ LABELS */
+.add-song-page label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #475569;
+}
+
+/* ✅ INPUTS */
+.add-song-page input,
+.add-song-page textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 13px;
+    outline: none;
+    transition: 0.15s ease;
+}
+
+/* ✅ FOCUS */
+.add-song-page input:focus,
+.add-song-page textarea:focus {
+    border-color: #0ea5e9;
+    background: white;
+    box-shadow: 0 0 0 1px rgba(14,165,233,0.12);
+}
+
+/* 🔥 LYRICS EDITOR */
+.add-song-page .lyrics-box {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.7;
+    font-family: "SF Mono", monospace;
+}
+
+/* ✅ BUTTON */
+.add-song-page button {
+    margin-top: 24px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #0f172a;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.add-song-page button:hover {
+    background: #020617;
+}
+
+/* ✅ IMAGE PREVIEW */
+.add-song-page #preview {
+    display: none;
+    margin-top: 10px;
+    max-width: 180px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+/* ✅ SPACING FOR LYRICS BLOCK */
+.add-song-page h3 {
+    margin-top: 26px;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+/* ✅ MOBILE */
+@media(max-width: 768px) {
+    .add-song-page .song-form {
+        padding: 22px;
+    }
+}
+
+</style>
+
+<div class="add-song-page">
+
+<h2>Add Song</h2>
+
+<form action="/songs/addlyrics" method="POST" class="song-form">
+
+    <label>Song Title</label>
+    <input type="text" name="songtitle" id="title" required>
+
+    <label>Movie Name</label>
+    <input type="text" name="moviename">
+
+    <label>Slug</label>
+    <input type="text" name="slug" id="slug" readonly required>
+
+    <label>Singers (comma separated)</label>
+    <input type="text" name="singers">
+
+    <label>Lyricist (comma separated)</label>
+    <input type="text" name="lyricist">
+
+    <label>Music Director (comma separated)</label>
+    <input type="text" name="musicdirector">
+
+    <label>Composer (comma separated)</label>
+    <input type="text" name="composer">
+
+    <label>Released Year</label>
+    <input type="number" name="releasedyear">
+
+    <label>Label</label>
+    <input type="text" name="label">
+
+    <label>Genre</label>
+    <input type="text" name="genre">
+
+    <label>Music Style</label>
+    <input type="text" name="musicstyle">
+
+    <label>Image URL</label>
+    <input type="text" name="imageurl" id="imageurl" required>
+
+    <img id="preview">
+
+    <label>Image Alt</label>
+    <input type="text" name="imagealt">
+
+    <h3>Lyrics</h3>
+
+    <label>Telugu Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[telugu]"></textarea>
+
+    <label>English Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[english]"></textarea>
+
+    <label>Hindi Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[hindi]"></textarea>
+
+    <label>Tamil Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[tamil]"></textarea>
+
+    <label>Kannada Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[kannada]"></textarea>
+
+    <label>Malayalam Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[malayalam]"></textarea>
+
+    <button type="submit">Save Song 🤍</button>
+
+</form>
+
+</div>
+
+<script>
+
+const imageInput = document.getElementById('imageurl');
+const preview = document.getElementById('preview');
+
+imageInput.addEventListener('input', e => {
+
+   const url = e.target.value;
+
+   if (!url) {
+      preview.style.display = "none";
+      return;
+   }
+
+   preview.src = url;
+   preview.style.display = "block";
+
+});
+
+const titleInput = document.getElementById('title');
+const slugInput = document.getElementById('slug');
+
+titleInput.addEventListener('input', e => {
+
+  const slug = e.target.value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+  slugInput.value = slug;
+
+});
+
+</script>
